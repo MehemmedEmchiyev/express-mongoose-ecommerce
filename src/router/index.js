@@ -1,0 +1,17 @@
+const { Router } = require("express")
+const authRouter = require("./auth.router")
+const categoryRouter = require("./category.router")
+const uploadRouter = require("./upload.router")
+const userRouter = require("./user.router")
+const authMiddleware = require("../middlewares/auth.middleware")
+const productRouter = require("./product.router")
+const wishlistRouter = require("./wishlist.router")
+const router = Router()
+
+router.use('/auth', authRouter)
+router.use('/category', categoryRouter)
+router.use('/upload', uploadRouter)
+router.use('/user', authMiddleware, userRouter)
+router.use('/product', productRouter)
+router.use('/wishlist' , wishlistRouter)
+module.exports = router
